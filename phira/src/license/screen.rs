@@ -91,14 +91,14 @@ impl Gate {
                 Ok(outcome) => state.apply(outcome),
                 Err(error) => state.failed(action, error),
             }
-            if state.authorized && state.auto_enter {
-                state.enter = true;
-                state.auto_enter = false;
-            }
+            //if state.authorized && state.auto_enter {
+            //    state.enter = true;
+            //    state.auto_enter = false;
+            //}
         }
-        if state.task.is_none() && state.player.is_some() && state.wake <= Instant::now() {
-            state.start(Action::Status, None);
-        }
+        //if state.task.is_none() && state.player.is_some() && state.wake <= Instant::now() {
+        //    state.start(Action::Status, None);
+        //}
     }
 
     pub(crate) fn open_management(&self) -> bool {
