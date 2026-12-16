@@ -72,13 +72,13 @@ impl Gate {
             state.player = player;
             state.authorized = false;
             state.online = false;
-            state.enter = false;
+            state.enter = true;
             state.status = None;
             state.error = None;
             state.task = None;
             state.wake = Instant::now();
             if was_signed_in {
-                state.auto_enter = false;
+                state.auto_enter = true;
                 state.erase_local();
                 state.api = Arc::new(state.api.new_session());
             }
